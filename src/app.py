@@ -18,7 +18,7 @@ def index():
 #----------------------------------------------------------------------------------------
 '''
 
-
+# Show the initial page
 def init_db():
     with open('./src/sql/setup.sql', 'r') as sql_file:
         sql_script = sql_file.read()
@@ -27,7 +27,6 @@ def init_db():
         cursor = connection.cursor()
         cursor.executescript(sql_script)
 
-# Show the initial page
 
 
 @app.route('/')
@@ -50,24 +49,28 @@ def catalogue():
         if request.method == 'POST':
             selected_year = request.form.get('year')
             selected_rating = request.form.get('rating')
+            print(selected_year)
+            
+            # Calculate the start year and end year based on request from dropdown menu
+            def calculate_year(selected_year):
+                years = selected_year.split('-')
+                return int(years[0]), int(years[1])
 
-           # Year Logic, for SQL
-            if selected_year == "1961-1970":
-                year_start = 1961
-                year_end = 1970
-            else:
-                year_start = 0
-                year_end = 3000
-           
+            # Calculate the year range for SQL
+            year_start = calculate_year(selected_year)[0]
+            year_end = calculate_year(selected_year)[1]
+
+            query = f"SELECT * FROM Movies WHERE Year BETWEEN {year_start} AND {year_end};"
+
+            '''
             # Rating Logic, for SQL
             if selected_rating == "Worst_to_best":
                 selected_rating = "ASC"
             else:
                 selected_rating = "DESC" # Best to worst by default
-                   
+            '''       
 
-            cursor.execute(
-                f"SELECT * FROM Movies WHERE Year BETWEEN {year_start} AND {year_end} ORDER BY Rating {selected_rating};")
+            cursor.execute(query)
             movies = cursor.fetchall()
             
 

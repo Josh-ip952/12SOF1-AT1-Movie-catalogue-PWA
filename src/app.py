@@ -37,17 +37,16 @@ def catalogue():
         if request.method == 'POST':
             
             # Calculate the start year and end year based on request from dropdown menu
-            def calculate_year(selected_year):  
-                global query          
+            def calculate_year(selected_year, query):  
                 try:
-                    query += f' WHERE Year BETWEEN {year_start} AND {year_end}'
+                    query += ''
                     years = selected_year.split('-')
                     return int(years[0]), int(years[1])
                 except ValueError:
-                    query += f' WHERE Year IS NOT NULL'
+                    query += ''
+
 
             def calculate_rating_order(selected_rating):
-                
                 if selected_rating == 'Best_to_worst':
                     return 'DESC'
                 elif selected_rating == 'Worst_to_best':
@@ -55,20 +54,24 @@ def catalogue():
                 else:
                     return 'DESC' # Best to worst by default
 
-#query = f"SELECT * FROM Movies WHERE Year BETWEEN {year_start} AND {year_end} ORDER BY Rating {rating_order};"
             query = 'SELECT * FROM Movies'
             selected_year = request.form.get('year')
             selected_rating = request.form.get('rating')
-
-            # Calculate the range for SQL
-            year_start = calculate_year(selected_year)[0]
-            year_end = calculate_year(selected_year)[1]
             rating_order = calculate_rating_order(selected_rating)
+            parameters = []
 
-            query += f" ORDER BY Rating {rating_order}"
-            print(query)
-              
-            cursor.execute(query)
+            
+            # Calculate the range for SQL
+            try:
+                year_start = calculate_year(selected_year, query)[0]
+                year_end = calculate_year(selected_year, query)[1]
+                parameters = year_start, year_end
+                query += f' WHERE Year BETWEEN ? AND ? ORDER BY rating {rating_order};'
+
+            except TypeError:
+                query += f' ORDER BY rating {rating_order};'    
+            
+            cursor.execute(query, parameters)
             movies = cursor.fetchall()
             return render_template('catalogue.html', movies=movies)
         else:

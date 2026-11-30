@@ -165,3 +165,17 @@ Could return for development*/
     font-size: 17px;
     min-width: 130px;
 }
+
+/* https://www.geeksforgeeks.org/css/how-to-arrange-images-and-text-in-html/ 30/11*/
+.movie-catalogue {
+    margin-left: 20px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 200px;
+}
+
+/* https://www.themoviedb.org/search?query=dr%20no 30/11
+NEED TO IMPORT TAILWIND*/
+.movie-catalogue movie-card {
+    --tw-shadow: 0 1px 3px 0 var(--tw-shadow-color, #0000001a), 0 1px 2px -1px var(--tw-shadow-color, #0000001a);
+}

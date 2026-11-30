@@ -4,14 +4,18 @@ CREATE TABLE Movies (
 MovieID int PRIMARY KEY,
 Name varchar(255),
 Year int,
-Rating int
+Rating int,
+Image varchar(255)
 );
 
 INSERT INTO Movies
 VALUES
-(1, "Dr. No", 1962, 95),
-(2, "From Russia with Love", 1963, 97),
-(3, "Goldfinger", 1964, 99),
+(1, 'Dr. No', 1962, 95, 'dr._no.jpg'),
+(2, 'From Russia with Love', 1963, 97, 'from_russia_with_love.jpg'),
+(3, 'Goldfinger', 1964, 99, 'goldfinger.jpg');
+
+
+/*
 (4, "Thunderball", 1965, 83),
 (5, "You Only Live Twice", 1967, 74),
 (6, "On Her Majesty's Secret Service", 1969, 80),
@@ -34,3 +38,4 @@ VALUES
 (23, "Skyfall", 2012, 92),
 (24, "Spectre", 2015, 63),
 (25, "No Time to Die", 2021, 83);
+*/

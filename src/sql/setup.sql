@@ -12,14 +12,13 @@ INSERT INTO Movies
 VALUES
 (1, 'Dr. No', 1962, 95, 'dr._no.jpg'),
 (2, 'From Russia with Love', 1963, 97, 'from_russia_with_love.jpg'),
-(3, 'Goldfinger', 1964, 99, 'goldfinger.jpg');
-
+(3, 'Goldfinger', 1964, 99, 'goldfinger.jpg'),
+(4, 'Thunderball', 1965, 83, 'thunderball.jpg'),
+(5, 'You Only Live Twice', 1967, 74, 'you_only_live_twice.jpg'),
+(6, 'On Her Majesty''s Secret Service', 1969, 80, 'on_her_majesty''s_secret_service.jpg'),
+(7, 'Diamonds Are Forever', 1971, 63, 'diamonds_are_forever.jpg');
 
 /*
-(4, "Thunderball", 1965, 83),
-(5, "You Only Live Twice", 1967, 74),
-(6, "On Her Majesty's Secret Service", 1969, 80),
-(7, "Diamonds Are Forever", 1971, 63),
 (8, "Live and Let Die", 1973, 65),
 (9, "The Man With the Golden Gun", 1974, 43),
 (10, "The Spy Who Loved Me", 1977, 83),

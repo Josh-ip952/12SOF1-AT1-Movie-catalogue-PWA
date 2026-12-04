@@ -189,11 +189,6 @@ NEED TO IMPORT TAILWIND
     margin-bottom: 10px;
 }
 
-.movie-catalogue a{
-    margin-left: 10px;
-    margin-bottom: 10px;
-    ;
-}
 
 /* https://www.geeksforgeeks.org/css/how-to-create-a-card-with-css/ Accessed 3/12*/
 .movie-catalogue .movie-card {
@@ -203,9 +198,23 @@ NEED TO IMPORT TAILWIND
     width: auto;
     height: auto;
     overflow: hidden;
-    text-align: left;   
+    text-align: left;
     transition: transform 0.2s;
     cursor: pointer;
     display: flex;
     flex-direction: column;
+}
+
+.movie-catalogue .movie-card .photo-container {
+    margin-left: 10px;
+    margin-bottom: 10px;
+    width: 200px;
+    height: 300px;
+    border: 1px solid black;
+}
+
+.movie-catalogue .movie-card .photo-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }

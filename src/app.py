@@ -5,6 +5,10 @@ app = Flask(__name__)
 
 DATABASE = './src/database/movies.db'
 
+# --- Check if dabatase is working
+conn = sqlite3.connect("your_database.db")
+print(conn.execute("PRAGMA integrity_check;").fetchall())
+
 
 def init_db():
     with open('./src/sql/setup.sql', 'r') as sql_file:
@@ -15,10 +19,12 @@ def init_db():
         cursor.executescript(sql_script)
 
 # Show the initial home page, and hyperlinks on banner
+
+
 @app.route("/")
 @app.route("/home.html")
 def home_page():
-    return render_template("/home.html")    
+    return render_template("/home.html")
 
 
 @app.route('/catalogue.html')
@@ -31,15 +37,17 @@ def catalogue_page():
     return render_template('catalogue.html', movies=movies)
 
 # Handle dropdown menu requests from html
+
+
 @app.route('/catalogue.html', methods=['GET', 'POST'])
 def catalogue():
     with sqlite3.connect(DATABASE) as connection:
         cursor = connection.cursor()
 
         if request.method == 'POST':
-            
+
             # Calculate the start year and end year based on request from dropdown menu
-            def calculate_year(selected_year, query):  
+            def calculate_year(selected_year, query):
                 try:
                     query += ''
                     years = selected_year.split('-')
@@ -47,14 +55,13 @@ def catalogue():
                 except ValueError:
                     query += ''
 
-
             def calculate_rating_order(selected_rating):
                 if selected_rating == 'Best_to_worst':
                     return 'DESC'
                 elif selected_rating == 'Worst_to_best':
                     return 'ASC'
                 else:
-                    return 'DESC' # Best to worst by default
+                    return 'DESC'  # Best to worst by default
 
             query = 'SELECT * FROM Movies'
             selected_year = request.form.get('year')
@@ -62,7 +69,6 @@ def catalogue():
             rating_order = calculate_rating_order(selected_rating)
             parameters = []
 
-            
             # Calculate the range for SQL
             try:
                 year_start = calculate_year(selected_year, query)[0]
@@ -71,8 +77,8 @@ def catalogue():
                 query += f' WHERE Year BETWEEN ? AND ? ORDER BY rating {rating_order};'
 
             except TypeError:
-                query += f' ORDER BY rating {rating_order};'    
-            
+                query += f' ORDER BY rating {rating_order};'
+
             cursor.execute(query, parameters)
             movies = cursor.fetchall()
             return render_template('catalogue.html', movies=movies)

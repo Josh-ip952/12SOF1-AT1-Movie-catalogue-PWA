@@ -5,10 +5,6 @@ app = Flask(__name__)
 
 DATABASE = './src/database/movies.db'
 
-# --- Check if dabatase is working
-conn = sqlite3.connect("your_database.db")
-print(conn.execute("PRAGMA integrity_check;").fetchall())
-
 
 def init_db():
     with open('./src/sql/setup.sql', 'r') as sql_file:

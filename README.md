@@ -1,7 +1,7 @@
 # 12SOF1-AT1-Movie-catalogue-PWA
 A Progressive Web App project that showcases a catalogue of movies.
 
-### The directory named 'src' is where all codes are located.
+### The directory named 'src' is where all code is located.
 It includes all the necessary files to run the movie catalogue.
 
 
@@ -12,6 +12,7 @@ To run the program, please type the following into the terminal:
 ```
 python src\main.py
 ```
-## Please note that component C (video) is uploaded on Google Classroom 
+### Components A and B (documentation) are provided in this repository, but are also attached on Google Classroom
+### Please note that component C (video) is uploaded on Google Classroom
 
 

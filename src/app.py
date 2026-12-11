@@ -85,6 +85,4 @@ def catalogue():
             return render_template('catalogue.html', movies=movies)
 
 
-if __name__ == '__main__':
-    init_db()
-    app.run(debug=True)  # !!! CHANGE BEFORE RELEASING
+
